@@ -1,0 +1,6 @@
+FROM base
+WORKDIR /appfile
+COPY . /app
+ENV MYNAME Shivakumar
+RUN mkdir -p app && echo "Hello from RUN" > app/output.txt
+CMD ["bash","-c","echo Hello $MYNAME && echo '--- Files ---' && ls app"]
